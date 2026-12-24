@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment page case study</title>
+<meta name="claude:search" content="A product design case study about redesigning how payment methods are grouped, ordered and explained on an e-commerce payment page. It covers the problem, explored directions, the final category grid, disabled states with reasons and an A/B test between list and grid layouts. Warm off-white page with large headings and phone screenshots. Also known as a UX case study or portfolio project page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f6f2,#0f0f10);--ink:light-dark(#1e1e2a,#ededf2);--mut:light-dark(#6b6d7b,#9a9cab);--card:light-dark(#efede7,#1b1b1e);--chip:light-dark(#fff,#26262a);--line:light-dark(#e1ded6,#2a2a2e);--g:#00a862;--gs:light-dark(#e3f5ec,#10251a);--r:#e5484d;--rs:light-dark(#fdecec,#2a1415);--a:#f2a516;--as:light-dark(#fdf3df,#2a2210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;letter-spacing:-.005em;overflow-x:clip}
+h1,h2,h3{font-family:"Funnel Display",Archivo,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:18px}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 16px}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
+.n{max-width:720px}
+section{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
+.k{font:13px/1.3 "JetBrains Mono",monospace;color:var(--mut);margin-bottom:14px;display:block}
+.mut{color:var(--mut)}
+.fa{font-family:Vazirmatn,sans-serif;direction:rtl;unicode-bidi:isolate}
+.todo{background:#fff3b0;color:#4a3b00;padding:0 4px;border-radius:4px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.draft{background:#1e1e2a;color:#f8f6f2;font:13px/1.4 "JetBrains Mono",monospace;padding:10px max(16px,4vw);text-align:center}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;gap:16px;height:60px}
+.bar a{text-decoration:none;font-weight:500}
+.bar b{font:600 17px "Funnel Display";margin-inline-end:auto}
+.toc{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;font-size:14px;color:var(--mut)}
+.toc a{flex:none;padding:6px 0}
+@media(max-width:800px){.toc{display:none}}
+.hd{padding-block:clamp(48px,7vw,96px) 40px}
+.hd h1{font-size:clamp(38px,6vw,68px);font-weight:700;max-width:16ch}
+.hd .lede{font:500 clamp(19px,2vw,23px)/1.45 Archivo;color:var(--mut);max-width:60ch;margin:22px 0 36px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:24px;border-top:1px solid var(--line)}
+.meta span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.meta div{font-size:15px;line-height:1.45}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.res div{background:var(--card);border-radius:20px;padding:22px}
+.res strong{display:block;font:700 clamp(34px,4vw,46px)/1 "Funnel Display";margin-bottom:8px}
+.res p{margin:0;font-size:15px;color:var(--mut);line-height:1.45}
+@media(max-width:760px){.meta{grid-template-columns:1fr 1fr}.res{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:start}
+.shot{background:var(--card);border-radius:24px;padding:24px;display:flex;justify-content:center}
+.shot.duo{gap:14px}.shot.duo img{width:calc(50% - 7px)}
+.shot img{width:min(280px,100%);border-radius:18px;box-shadow:0 20px 30px -20px rgba(0,0,0,.4);display:block}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px;text-align:center}
+.q{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:24px 0;font:500 19px/1.45 Archivo}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.src{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 32px}
+.src span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.th div{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.th h3{font-size:19px}
+.th p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+.th blockquote{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
+@media(max-width:860px){.th{grid-template-columns:1fr 1fr}}@media(max-width:560px){.th{grid-template-columns:1fr}}
+.ins{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(28px,5vw,56px)}
+.ins h2{max-width:22ch}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.qs div{border-top:2px solid var(--g);padding-top:12px;font:600 19px/1.3 "Funnel Display"}
+.qs small{display:block;font:400 14px/1.45 Archivo;opacity:.7;margin-top:6px}
+@media(max-width:760px){.qs{grid-template-columns:1fr 1fr}}
+.fun{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.4fr);gap:16px;align-items:center;margin-top:32px}
+.cloud{display:flex;flex-wrap:wrap;gap:5px;max-height:320px;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.cloud span{font:12px/1.3 "JetBrains Mono",monospace;background:var(--card);padding:4px 7px;border-radius:6px;color:var(--mut)}
+.arr{font:700 34px "Funnel Display";text-align:center;color:var(--mut)}
+.path{display:grid;gap:8px}
+.path .st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--gs);border-radius:14px;padding:12px 14px}
+.path .st b{width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:600 14px Archivo}
+.path .st div{font-weight:600;line-height:1.35}.path .st small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.path .pb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.path .pb div{background:var(--rs);border-radius:14px;padding:12px 14px;font-weight:600;line-height:1.35}
+.path .pb small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+@media(max-width:760px){.fun{grid-template-columns:1fr}.arr{transform:rotate(90deg)}}
+.bm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.bm div{background:var(--card);border-radius:20px;padding:20px}
+.bm h3{font-size:18px;margin-bottom:6px}
+.bm p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+@media(max-width:860px){.bm{grid-template-columns:1fr 1fr}}@media(max-width:480px){.bm{grid-template-columns:1fr}}
+.anat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:28px}
+.layers{display:grid;gap:10px;counter-reset:l;position:sticky;top:84px}
+.mk{position:relative;width:min(300px,100%)}.mk img{width:100%!important}
+.mk i{position:absolute;left:-14px;width:30px;height:30px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 15px "Funnel Display";font-style:normal;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.mk i.pc{background:var(--a);color:#1e1e2a}
+@media(max-width:760px){.layers{position:static}}
+.layers div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--card);border-radius:18px;padding:18px}
+.layers div::before{counter-increment:l;content:counter(l);width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 17px "Funnel Display"}
+.layers div.pc{background:var(--as)}.layers div.pc::before{background:var(--a);color:#1e1e2a}
+.layers h3{font-size:18px;margin-bottom:4px}
+.layers p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+@media(max-width:760px){.anat{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.gal figure{margin:0;background:var(--card);border-radius:22px;padding:14px 14px 4px}
+.gal img{width:100%;display:block;border-radius:14px;box-shadow:0 14px 24px -18px rgba(0,0,0,.45)}
+.gal figcaption{text-align:left;font-size:14px;line-height:1.45;margin:12px 2px}
+.gal figcaption b{color:var(--ink)}
+@media(max-width:900px){.gal{grid-template-columns:1fr 1fr}}
+.pcx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start;margin-top:28px}
+.pcard{background:var(--chip);border-radius:22px;padding:22px;box-shadow:0 20px 40px -30px rgba(0,0,0,.4);border:1px solid var(--line)}
+.pcard .tag{display:inline-block;background:var(--as);color:light-dark(#7a5200,#f2c46a);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.pcard h3{font-size:20px;margin-bottom:6px}
+.pcard p{color:var(--mut);font-size:15px;margin-bottom:14px}
+.pcard .act{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px}
+.ann{display:grid;gap:10px;margin-top:16px}
+.ann div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:15px}
+.ann b{font-weight:600}
+.rules{display:grid;gap:14px}
+.rules div{border-top:1px solid var(--line);padding-top:14px}
+.rules h3{font-size:18px;margin-bottom:4px}
+.rules p{margin:0;color:var(--mut);font-size:15px}
+.sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.sc span{border-radius:999px;padding:7px 14px;font-size:14px;background:var(--card)}
+@media(max-width:760px){.pcx{grid-template-columns:1fr}}
+.rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.rounds>div{background:var(--card);border-radius:22px;padding:24px}
+.rounds h3{margin-bottom:10px}
+.rounds ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px;display:grid;gap:8px}
+.rounds li b{color:var(--ink);font-weight:600}
+.evo{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px 0 24px;padding-bottom:6px}
+.evo figure{flex:1 0 170px;margin:0;scroll-snap-align:start}
+.evo img{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
+.evo figcaption{font-size:14px;line-height:1.4;color:var(--mut);margin-top:10px;text-align:left}
+.evo figcaption b{display:block;color:var(--ink);font-weight:600}
+.tasks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tasks span{font:13px/1.3 "JetBrains Mono",monospace;background:var(--chip);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+@media(max-width:760px){.rounds{grid-template-columns:1fr}}
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.tr div{border-top:3px solid var(--ink);padding-top:14px}
+.tr h3{font-size:19px;margin-bottom:6px}
+.tr p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:760px){.tr{grid-template-columns:1fr}}
+.imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.imp>div{background:var(--card);border-radius:22px;padding:24px}
+.imp .tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--gs);color:light-dark(#00703f,#5fe0a3);margin-bottom:12px}
+.imp strong{display:block;font:700 40px/1 "Funnel Display";margin:6px 0 8px}
+.imp p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.next{margin-top:12px;background:var(--ink);color:var(--bg);border-radius:22px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.next p{opacity:.8;margin:0;font-size:15px}
+@media(max-width:760px){.imp,.next{grid-template-columns:1fr}}
+.ref{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.ref h3{font-size:19px;margin-bottom:6px}
+.ref p{margin:0;color:var(--mut);font-size:15px}
+.end{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.end a{text-decoration:none;font-weight:600}
+@media(max-width:760px){.ref{grid-template-columns:1fr}}
+
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.flow>div{background:var(--card);border-radius:20px;padding:22px}
+.flow h3{font-size:19px;margin-bottom:8px}
+.flow ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px;display:grid;gap:4px}
+.rlw{margin-top:24px;background:var(--card);border-radius:22px;padding:22px 24px 10px}
+.rlw h3{font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.rlw h3 i{font-style:normal;background:var(--ink);color:var(--bg);border-radius:999px;font-size:13px;padding:2px 10px}
+.rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.rl span{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45;color:var(--mut)}
+.rl span b{font-weight:600;color:var(--ink)}
+@media(max-width:640px){.rl{grid-template-columns:1fr}.rl span{grid-template-columns:110px minmax(0,1fr)}}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.dirs div{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.dirs h3{font-size:18px}
+.dirs p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+.dirs em{font-style:normal;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;align-self:flex-start}
+.dirs .y{background:var(--gs);color:light-dark(#00703f,#5fe0a3)}
+.dirs .n{background:var(--rs);color:light-dark(#b4232a,#ff8f93)}
+.dis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.dis figure{margin:0;background:var(--card);border-radius:20px;padding:12px 12px 4px}
+.dis img{width:100%;display:block;border-radius:12px}
+.dis figcaption{font-size:14px;line-height:1.45;margin:10px 2px;text-align:start}
+.dis b{color:var(--ink)}
+.duo2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,56px);align-items:center;margin-top:36px}
+@media(max-width:760px){.dis,.duo2{grid-template-columns:1fr}}
+.wide{margin:28px 0 0;background:var(--card);border-radius:24px;padding:18px}
+.wide img{width:100%;display:block;border-radius:14px}
+.wide figcaption{text-align:left}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px;max-width:640px}
+.ab figure{margin:0;background:var(--card);border-radius:22px;padding:14px 14px 4px}
+.ab img{width:100%;display:block;border-radius:14px;box-shadow:0 14px 24px -18px rgba(0,0,0,.45)}
+.ab figcaption{text-align:left;font-size:14px;margin:12px 2px}
+.ab b{color:var(--ink)}
+.ab .win{outline:3px solid var(--g);outline-offset:-3px}
+.cats{display:grid;gap:10px}
+.cats div{background:var(--card);border-radius:18px;padding:18px}
+.cats h3{font-size:18px;margin-bottom:4px}
+.cats p{margin:0;font-size:15px;color:var(--mut)}
+.sortr{display:grid;gap:10px;margin-top:28px}
+.sortr div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.sortr b{font-weight:600}.sortr span{color:var(--mut)}
+@media(max-width:860px){.flow,.dirs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.flow,.dirs,.ab{grid-template-columns:1fr}.sortr div{grid-template-columns:1fr;gap:4px}}
+</style><style>
+.dec{display:grid;gap:14px;margin-top:32px}
+.d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);background:var(--card);border-radius:26px;padding:clamp(22px,3.4vw,40px)}
+.d .no{display:inline-block;font:13px/1 "JetBrains Mono",monospace;color:var(--mut)}
+.d h3{font-size:clamp(22px,2.4vw,30px);line-height:1.12;margin:12px 0 14px}
+.d .lead{color:var(--mut);font-size:16px;margin:0}
+.d dl{margin:0}
+.d dt{font:12px/1.2 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.d dt.ev{color:light-dark(#00703f,#5fe0a3)}
+.d dt.by{color:light-dark(#8a5a00,#f2c46a)}
+.d dd{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.55}
+.d dd:last-child{margin:0;padding:0;border:0}
+.d.hi{background:var(--ink);color:var(--bg)}
+.d.hi .lead,.d.hi .no,.d.hi dt{color:color-mix(in srgb,var(--bg) 62%,transparent)}
+.d.hi dt.ev{color:#5fe0a3}.d.hi dt.by{color:#f2c46a}
+.d.hi dd{border-color:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;max-width:620px}
+.pair figure{margin:0;background:var(--card);border-radius:22px;padding:14px 14px 4px}
+.pair img{width:100%;display:block;border-radius:14px;box-shadow:0 14px 24px -18px rgba(0,0,0,.45)}
+.pair figcaption{text-align:start;font-size:14px;margin:12px 2px}
+.pair b{color:var(--ink)}
+.pair .win{outline:3px solid var(--g);outline-offset:-3px}
+.thl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:24px}
+.thl div{border-top:1px solid var(--line);padding:14px 0}
+.thl b{display:block;font:600 17px/1.3 "Funnel Display";margin-bottom:4px}
+.thl span{font-size:15px;color:var(--mut);line-height:1.5}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:14px;border:1px dashed var(--line);border-radius:20px;padding:18px 20px;font-size:15.5px}
+.note i{font:12px/1.2 "JetBrains Mono",monospace;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding-top:4px}
+@media(max-width:760px){.d,.thl{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:6px}}
+</style>
+<div class="bar"><div class="w"><a href="index.html#work">← Work</a><b>Elham Tofighi</b><nav class="toc"><a href="#problem">Problem</a><a href="#decisions">Decisions</a><a href="#impact">Impact</a></nav></div></div>
+
+<header class="w hd">
+  <span class="k">Digikala · Checkout · Payment page</span>
+  <h1>Nine payment methods, three clear choices</h1>
+  <p class="lede">Digikala's payment page hid most of its methods behind business rules customers never saw. I reframed it as a rules problem, proposed a grid layout that wasn't on the plan, and brought Product and Finance behind it. The grid won its A/B test and shipped to every user.</p>
+  <div class="meta">
+    <div><span>Role</span>Product Designer, OMC squad. Owned the payment methods design; proposed and championed the grid</div>
+    <div><span>Partners</span>Product manager, Finance, OMC engineering</div>
+    <div><span>Scope</span>Payment and late-payment pages, mobile and desktop</div>
+    <div><span>Timeline</span>About 1.5 months, including usability testing and an A/B test</div>
+  </div>
+  <div class="res">
+    <div><strong>~3%</strong><p>relative lift in Payment to Cart Close conversion, the A/B test's primary metric</p></div>
+    <div><strong>No drop</strong><p>in successful payment conversion, the guardrail we watched for regressions</p></div>
+    <div><strong>100%</strong><p>rollout of the grid design after the test</p></div>
+  </div>
+</header>
+
+<section id="problem"><div class="w two">
+  <div class="n">
+    <span class="k">01 · Problem</span>
+    <h2>Not a UI problem: hidden business rules</h2>
+    <p>The page listed every method in one column, three visible and the rest behind "Show more". Each new credit or instalment provider Finance signed pushed another method out of sight.</p>
+    <p>The deeper cause wasn't the list. Seven business rules decided what appeared, and customers only saw the result: a method was there, or it silently wasn't. They found out by trial and error, and some methods failed only after they were selected.</p>
+  </div>
+  <figure style="margin:0"><div class="shot"><img src="img/pay-old.jpg" alt="Previous payment page: a vertical radio list with online payment, DigiPay wallet, DigiPay credit, Evano wallet and a 'see other methods' link"></div><figcaption>Before: every kind of payment on one level, the rest hidden</figcaption></figure>
+</div>
+<div class="w">
+  <div class="rlw"><h3>Rules that decide which methods appear <i>7</i></h3>
+  <div class="rl">
+    <span><b>Product type</b>Gold, groceries and some categories block credit</span>
+    <span><b>Basket amount</b>Above ~395M toman, the gateway cap removes credit</span>
+    <span><b>Wallet limit</b>A 200M daily top-up cap</span>
+    <span><b>Unknown credit</b>Some providers don't share the customer's limit</span>
+    <span><b>Cart services</b>Insurance or Plus change what's allowed</span>
+    <span><b>Cash on delivery</b>Depends on shipping, amount and parcels</span>
+    <span><b>Dual price</b>Some methods change price, seller or fee</span>
+  </div></div>
+</div></section>
+
+<section id="decisions"><div class="w">
+  <div class="n">
+    <span class="k">02 · Key decisions</span>
+    <h2>Three calls that shaped the page</h2>
+    <p>We explored six ways to organise the methods, from tabs to bottom sheets. These are the decisions that mattered, and what each one cost.</p>
+  </div>
+  <div class="dec">
+    <div class="d">
+      <div><span class="no">01</span><h3>Group by how people pay, in a fixed order</h3><p class="lead">Three categories, always in the same order: Cash, DigiPay credit, and Other credit and instalments. Two cards each, with an exact count of the rest ("2 more methods").</p></div>
+      <dl>
+        <dt>Why</dt><dd>A stable picture from one purchase to the next, and a place where new providers land without reshuffling the page.</dd>
+        <dt>Trade-off</dt><dd>We gave up ordering purely by usage share. In return the A/B test stayed clean: layout was the only variable.</dd>
+        <dt>Rejected</dt><dd>Tabs, scrolling rows and category sheets all saved space by hiding methods or adding a step, the problem we were trying to remove.</dd>
+      </dl>
+    </div>
+    <div class="d">
+      <div><span class="no">02</span><h3>Show "no", with a reason, instead of hiding</h3><p class="lead">When a rule blocks a method and the customer can fix it in this cart, the method stays visible but disabled, and one tap explains why. Otherwise it's hidden.</p></div>
+      <dl>
+        <dt>Why</dt><dd>Hiding turned eligibility into guesswork. Seeing a "no" up front is better than a method failing after selection.</dd>
+        <dt>Trade-off</dt><dd>More visible "no"s risked clutter and failed attempts. I limited it to fixable cases, pushed disabled methods to the end of each category and allowed one prioritised hint per card.</dd>
+        <dt class="ev">Evidence</dt><dd>Successful payment conversion didn't change in the A/B test.</dd>
+      </dl>
+    </div>
+    <div class="d hi">
+      <div><span class="no">03</span><h3>Push for a grid when the plan was a better list</h3><p class="lead">The PM's plan was an improved version of the existing list. I proposed a two-column grid that puts more methods in the first view.</p></div>
+      <dl>
+        <dt class="by">How I got buy-in</dt><dd>I built both layouts as interactive HTML prototypes and tested them with 9 people: the grid was understood as well as the list, and preferred for comparing. Then I took it to Finance. More slots in the first view gave them placement to offer credit and instalment partners, a lever for better commercial deals. With Finance behind it and the test results, the PM agreed to A/B test grid against list.</dd>
+        <dt class="ev">Evidence</dt><dd>~3% relative lift in Payment to Cart Close, and a 100% rollout.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="pair">
+    <figure><img src="img/pay-list.jpg" alt="List variant: categories as stacked rows with radio buttons and balances"><figcaption><b>List.</b> The planned direction.</figcaption></figure>
+    <figure class="win"><img src="img/pay-new.jpg" alt="Grid variant: three categories as two-column cards with icons and 'more methods' counts"><figcaption><b>Grid, shipped.</b> More methods in the first view.</figcaption></figure>
+  </div>
+  <div class="note"><i>Method</i><span>Testing on interactive HTML instead of scripted Figma flows meant we could ask a question and watch what people did on their own. Nobody was led down a path, so the results weren't steered by the prototype. "I understand both, but the cards are nicer. I can compare them more easily." <span class="mut">Participant, translated</span></span></div>
+</div></section>
+
+<section id="impact"><div class="w">
+  <div class="n">
+    <span class="k">03 · Impact</span>
+    <h2>A measurable lift, with no cost to payments</h2>
+  </div>
+  <div class="imp">
+    <div><span class="tag">Primary metric</span><h3>Payment to Cart Close conversion</h3><strong>~3%</strong><p>relative improvement for the grid, statistically significant. The lift came mainly from more customers choosing credit and instalments, now visible in the first view, while online and wallet shares held steady.</p></div>
+    <div><span class="tag">Guardrail</span><h3>Successful payment conversion</h3><strong>No change</strong><p>Making disabled methods visible didn't push people into failed payments.</p></div>
+  </div>
+  <figure class="wide"><img src="img/pay-desktop.jpg" alt="Desktop payment page: categories in a two-column card grid with the payment summary alongside"><figcaption>The same system on desktop</figcaption></figure>
+</div></section>
+
+<section><div class="w">
+  <span class="k">04 · Reflection</span>
+  <h2>What I'd take to the next project</h2>
+  <div class="ref">
+    <div><h3>Design the rules, not only the screen</h3><p>Most of the work was agreeing when to disable rather than hide, and which hint wins. The layout was the easy part.</p></div>
+    <div><h3>Make the design a business case too</h3><p>The grid got its test once it also solved a Finance problem. Showing who else a design helps moves a decision faster than arguing for UX alone.</p></div>
+    <div><h3>Test on something real</h3><p>Interactive HTML prototypes gave unsteered behaviour, and an A/B test settled a close call with data instead of debate.</p></div>
+  </div>
+  <div class="end"><a href="index.html#work">← Back to all work</a><a href="index.html#contact">Get in touch →</a></div>
+</div></section>
+
+</body>
+</html>

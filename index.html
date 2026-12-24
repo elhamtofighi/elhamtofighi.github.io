@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elham Tofighi portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a senior product designer. Visitors see a large name with a scrambling text animation over a dashed column grid, then case study cards with measured outcomes, a gallery of app screens, a working process, career history and contact links. Clean white layout with soft grey cards and a floating pill header. Also known as a design portfolio, personal site or UX resume page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Funnel+Display:wght@500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f6f2,#0f0f10);--ink:light-dark(#1e1e2a,#ededf2);--mut:light-dark(#6b6d7b,#9a9cab);--card:light-dark(#efede7,#1b1b1e);--line:light-dark(#e4e5ec,#2a2b36);--chip:light-dark(#ffffff,#26262a);--grid:light-dark(#d9d6cf,#2a2a2e);--g:#00a862}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+.sc s{text-decoration:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+h1,h2,h3{font-family:"Funnel Display",Archivo,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding-inline:16px}
+section{padding-block:clamp(48px,7vw,96px)}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:500 16px Archivo,sans-serif;text-decoration:none;background:var(--card);color:var(--ink);border:0}
+.btn.d{background:var(--ink);color:var(--bg)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#ld{position:fixed;inset:0;z-index:50;background:#0b0b0c;color:#f8f6f2;transition:transform .8s cubic-bezier(.75,0,.2,1)}
+#ldn{position:absolute;top:2vh;left:0;right:0;text-align:center;font:500 clamp(72px,16vw,180px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#ldt{position:absolute;bottom:28px;left:max(16px,calc(100%/12*4));font:12px/1.3 "JetBrains Mono",monospace;text-transform:uppercase;white-space:pre}
+#ldt i{display:inline-block;width:.62em;height:1.05em;background:#f8f6f2;vertical-align:-.15em;animation:bl .8s steps(1) infinite}
+#ld.up{transform:translateY(-100%)}
+.top{position:fixed;top:16px;left:0;right:0;z-index:9;max-width:960px;margin:0 auto;padding-inline:16px;transform:translateY(-200%);visibility:hidden;transition:transform .45s,visibility .45s cubic-bezier(.2,.7,.2,1)}
+.top.on{transform:none;visibility:visible}
+.pill{display:flex;align-items:center;gap:14px;background:var(--chip);border-radius:999px;padding:8px 8px 8px 10px;box-shadow:0 8px 30px -10px rgba(20,20,40,.25)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 16px "Funnel Display";flex:none}
+.pill b{font:600 19px "Funnel Display";white-space:nowrap}
+.pill .r{color:var(--mut);font:500 19px "Funnel Display";white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-inline-end:auto}
+.ic{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}
+.ic svg{width:20px;height:20px;fill:currentColor}
+@media(max-width:620px){.pill .r{display:none}.pill b{margin-inline-end:auto;font-size:17px}}
+.pill b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:440px){.pill{gap:10px}.pill .btn.d span{display:none}.pill .btn.d{padding:0;width:46px;justify-content:center}}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:18px max(3vw,16px);font:12px/1.35 "JetBrains Mono",monospace;letter-spacing:0;text-transform:uppercase;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to right,transparent 0 calc(100%/12 - 1px),var(--grid) calc(100%/12 - 1px) calc(100%/12));-webkit-mask:repeating-linear-gradient(to bottom,#000 0 7px,transparent 7px 12px);mask:repeating-linear-gradient(to bottom,#000 0 7px,transparent 7px 12px)}
+.hb{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.hb a{text-decoration:none}.hb nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.hb .tk{justify-self:end;background:var(--ink);color:var(--bg);padding:8px 12px;min-height:34px}
+.hc{position:relative;margin:auto 0;padding-inline-start:calc(100%/12*4);display:flex;flex-direction:column;gap:14px}
+.nm{font:500 clamp(64px,11vw,148px)/.92 "Inter Tight",sans-serif;letter-spacing:-.045em;text-transform:none;margin:0;cursor:default;user-select:none}
+.nm span{display:inline-block;min-width:.25em}
+.nm span.x{background:var(--ink);color:var(--bg);font-family:"JetBrains Mono",monospace;font-size:.55em;vertical-align:.35em;padding:0 .05em}
+.sub{font:500 13px/1.3 "Inter Tight",sans-serif;text-transform:none;letter-spacing:0}
+.mono{color:var(--mut);font-size:clamp(15px,1.6vw,20px)}
+.cur{display:inline-block;width:.6em;height:1em;background:var(--ink);vertical-align:-.12em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+[data-t] s{text-decoration:none;background:var(--mut);color:var(--bg)}
+.hf{position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.hf div{display:flex;gap:14px}.hf a{text-decoration:none}.hf a:hover,.hb a:not(.tk):hover{text-decoration:underline}
+@media(max-width:720px){.hb{grid-template-columns:1fr auto}.hb .hide,.hb nav{display:none}.hc{padding-inline-start:0}}
+</style>
+<div id="ld" aria-hidden="true"><span id="ldn">000</span><span id="ldt"></span></div>
+<div class="top" id="top"><div class="pill">
+  <div class="av">ET</div><b>Elham Tofighi</b><span class="r">Senior Product Designer</span>
+  <a class="ic" href="https://www.linkedin.com/in/elham-tofighi" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.35-2 2.75V21h-4z"/></svg></a>
+  <a class="btn d" href="#contact"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V8l8 5 8-5v-.7z"/></svg><span>Email</span></a>
+</div></div>
+<header class="hero" id="hero">
+  <div class="hb">
+    <span class="sc" data-t="Elham_Tofighi">Elham_Tofighi</span>
+    <span class="hide sc" id="clk" data-t="Checkout_&amp;_Post-purchase">Checkout_&amp;_Post-purchase</span>
+    <nav><a href="#work">Work</a><a href="#process">Process</a><a href="#experience">Experience</a></nav>
+    <a class="tk" href="#contact">Let's talk</a>
+  </div>
+  <div class="hc">
+    <h1 class="nm" id="nm" aria-label="Elham Tofighi"></h1>
+    <div class="sub">Senior Product Designer at Digikala<br>Based in Tehran, open to relocation</div>
+    <div class="mono"><span class="sc" data-t="Portfolio_2018/26">Portfolio_2018/26</span><span class="cur"></span></div>
+  </div>
+  <div class="hf">
+    <span class="sc" data-t="[Scroll to explore]">[Scroll to explore]</span>
+    <div><a href="https://www.linkedin.com/in/elham-tofighi">LinkedIn.</a><a href="mailto:ela.tofighi@gmail.com">Email.</a><a href="Elham_Tofighi_CV.pdf" target="_blank" rel="noopener">CV.</a></div>
+  </div>
+</header>
+
+<style>
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.lead{margin-bottom:clamp(48px,7vw,88px)}
+.lead p{font:500 clamp(22px,2.8vw,32px)/1.3 "Funnel Display",sans-serif;letter-spacing:-.02em;margin:0;max-width:820px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:28px}
+.stats strong{display:block;font:700 34px/1.1 "Funnel Display"}
+.stats span{color:var(--mut);font-size:15px}
+.case{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);background:var(--card);border-radius:28px;margin-top:20px;overflow:hidden}
+.case .t{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:12px;border-inline-end:1px solid var(--line);margin-block:32px;padding-block:8px}
+.case small{color:var(--mut);font-weight:500}
+.case h3{font-size:clamp(22px,2.6vw,28px);font-weight:600}
+.case p{margin:0;color:var(--mut)}
+.mx{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:auto;padding-top:20px}
+.mx span{display:block;color:var(--mut);font-size:14px}
+.mx strong{font:600 22px "Funnel Display"}
+.soon{font-size:14px;color:var(--mut)}
+.rd{align-self:flex-start;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;margin-top:6px}
+.case .v{display:grid;place-items:center;padding:36px 16px}
+.ph{width:min(190px,60vw);aspect-ratio:9/19;background:#1e1e2a;border-radius:30px;padding:7px;box-shadow:0 24px 30px -18px rgba(20,20,40,.5)}
+.ph .pimg{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px}
+.ph:has(.pimg){aspect-ratio:auto}.ph .pimg{height:auto}
+.ph .sc{height:100%;border-radius:24px;background:#fff;padding:22px 10px 10px;display:flex;flex-direction:column;gap:7px;position:relative}
+.ph .sc::before{content:"";position:absolute;top:7px;left:50%;width:44px;height:10px;margin-left:-22px;border-radius:6px;background:#1e1e2a}
+.sk{height:7px;border-radius:4px;background:#e3e4ea}
+.bx{border-radius:10px;background:#f3f4f8;padding:8px;display:grid;gap:6px}
+.hl{background:var(--c);opacity:.9}
+.k{margin-top:auto;height:24px;border-radius:8px;background:#1e1e2a}
+@media(max-width:720px){.case{grid-template-columns:1fr}.case .t{border:0;margin:0;padding:28px 24px 0}}
+</style>
+<section id="work"><div class="wrap">
+  <div class="lead"><p>I design checkout and post-purchase journeys that shoppers finish, at Digikala and before that SnappFood. Research first, tested in production, prototyped in code.</p><div class="stats"><div><strong>8+</strong><span>years in product design</span></div><div><strong>+6%</strong><span>cart-to-shipping conversion, A/B/C tested</span></div><div><strong>Remote / EU</strong><span>open to relocation</span></div></div></div>
+  <h2>Featured work</h2>
+  <div id="cases"></div>
+</div></section>
+
+<style>
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.more div{background:var(--card);border-radius:20px;padding:20px}
+.more small{color:var(--mut);font-size:14px}
+.more h3{font-size:18px;font-weight:600;margin:4px 0 6px}
+.more p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+@media(max-width:820px){.more{grid-template-columns:1fr 1fr}}@media(max-width:520px){.more{grid-template-columns:1fr}}
+</style>
+<section style="padding-top:0"><div class="wrap">
+  <h2>More projects</h2>
+  <div class="more" id="more"></div>
+</div></section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.tile{--bg:var(--card);margin:0;border-radius:28px;background:var(--bg);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.tile.wide{grid-column:1/-1}
+.tile .stage{position:relative;height:400px;display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2.4vw,28px);padding-top:44px;overflow:hidden}
+.tile.wide .stage{height:470px}
+.tile .stage img{width:clamp(150px,17vw,212px);border-radius:22px;box-shadow:0 30px 50px -24px rgba(20,20,40,.45),0 0 0 1px rgba(0,0,0,.05);display:block;flex:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile .stage img.lo{margin-top:56px}
+.tile .stage img.hi{width:clamp(170px,19vw,236px)}
+.tile:hover .stage img.hi{transform:translateY(-10px)}
+.tile:hover .stage img.lo{transform:translateY(-4px)}
+.tile:not(.wide) .stage img:not(.desk){width:40%}.tile:not(.wide) .stage img.hi{width:44%}.tile .stage img.one{width:min(56%,250px)!important}
+.tile .stage{justify-content:center}.tile .stage .desk{width:150%;max-width:none;border-radius:14px;margin-left:44%;margin-top:0;align-self:flex-start}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:12px;padding:56px 24px 20px;background:linear-gradient(transparent,var(--bg) 62%)}
+.tile figcaption b{font:600 18px/1.2 "Funnel Display",sans-serif;color:#141418}
+.tile figcaption span{font:12px/1.3 "JetBrains Mono",monospace;color:rgba(20,20,24,.6);text-align:end}
+.tile a{position:absolute;inset:0;z-index:2}
+@media(max-width:760px){.bento{grid-template-columns:1fr}.tile .stage,.tile.wide .stage{height:360px;padding-top:32px}.tile.wide .stage img{width:40%}.tile.wide .stage img.hi{width:44%}.tile .stage img.x{display:none}}
+</style>
+<section id="shots"><div class="wrap">
+  <h2>Shots</h2><p class="mut" style="margin:8px 0 0">Real screens from shipped and tested work.</p>
+  <div class="bento">
+    <figure class="tile wide"><a href="courier.html" aria-label="SnappFood · Courier app"></a><div class="stage"><img class="lo" src="img/courier-assign.jpg" alt=""><img class="hi" src="img/courier-batch.jpg" alt=""><img class="lo x" src="img/courier-ack.jpg" alt=""></div><figcaption><b>SnappFood · Courier app</b><span>Map-first trip flow</span></figcaption></figure>
+    <figure class="tile wide"><a href="order-tracking.html" aria-label="Digikala · Order tracking"></a><div class="stage"><img class="lo x" src="img/ot-list-v2.jpg" alt=""><img class="hi" src="img/ot-detail-new.jpg" alt=""><img class="lo" src="img/ex-4.jpg" alt=""></div><figcaption><b>Digikala · Order tracking</b><span>Shipments, status and products</span></figcaption></figure>
+    <figure class="tile"><a href="payment.html" aria-label="Digikala · Payment"></a><div class="stage"><img class="hi one" src="img/pay-new.jpg" alt=""></div><figcaption><b>Digikala · Payment</b><span>Grid, A/B tested</span></figcaption></figure>
+    <figure class="tile"><a href="#more" aria-label="Digikala · Address"></a><div class="stage"><img class="hi" src="img/addr-confirm.jpg" alt=""><img class="lo" src="img/addr-select.jpg" alt=""></div><figcaption><b>Digikala · Address</b><span>Pin checked against the written address</span></figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.steps div{background:var(--card);border-radius:20px;padding:22px}
+.steps h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.steps p{margin:0;color:var(--mut);font-size:15px}
+.ai{grid-column:1/-1;background:var(--ink)!important;color:var(--bg)}
+.ai p{color:inherit!important;opacity:.75}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="process"><div class="wrap">
+  <h2>How I work</h2>
+  <div class="steps">
+    <div><h3>Understand</h3><p>Support tickets, CX and operations data, session recordings and funnels show where people get stuck.</p></div>
+    <div><h3>Talk to users</h3><p>Interviews, field studies and think-aloud sessions, from shoppers to couriers on the street.</p></div>
+    <div><h3>Prototype and test</h3><p>Moderated usability tests on interactive prototypes, then A/B or multivariate tests in production.</p></div>
+    <div><h3>Ship and measure</h3><p>Success metrics and event tracking defined up front, with design QA through to release.</p></div>
+    <div class="ai"><h3>Prototypes in code, handoff developers can use</h3><p>I build interactive prototypes and HTML handoffs with Claude Code and Figma MCP, and introduced a Claude-friendly handoff pattern at Digikala that the front-end and QA teams now work from. I also run design critiques and workshops that teach other designers to prototype with Claude.</p></div>
+  </div>
+</div></section>
+
+<style>
+.jobs{list-style:none;margin:28px 0 0;padding:0}
+.jobs li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+.jobs .n{font:600 18px "Funnel Display";color:var(--mut)}
+.jobs h3{font-size:20px;font-weight:600}
+.jobs p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.jobs .d{color:var(--mut);font-size:15px;white-space:nowrap}
+.edu{margin-top:28px;background:var(--card);border-radius:20px;padding:22px}
+@media(max-width:600px){.jobs li{grid-template-columns:36px minmax(0,1fr)}.jobs .d{grid-column:2}}
+</style>
+<section id="experience"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><h2>Experience</h2><a class="btn" href="Elham_Tofighi_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></div>
+  <ol class="jobs" id="jobs"></ol>
+  <div class="edu"><h3 style="font-size:20px;font-weight:600;margin-bottom:6px">Education</h3><p class="mut" style="margin:0">MA Industrial Design, Tabriz Islamic Art University, 2017–2019<br>BA Industrial Design, Tabriz Islamic Art University, 2012–2016</p></div>
+</div></section>
+
+<style>
+.who{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;align-items:center}
+.who h2 span{color:var(--mut)}
+.who p{max-width:640px;color:var(--mut);font-size:17px}
+.me{width:180px;aspect-ratio:1;border-radius:50%;background:var(--card);position:relative;overflow:hidden;display:grid;place-items:center;font:600 44px "Funnel Display";color:var(--mut);align-self:start}
+.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+footer{padding:24px 0 48px;font:13px/1.6 "JetBrains Mono",monospace;color:var(--mut)}
+@media(max-width:560px){.who{grid-template-columns:1fr;gap:20px}.me{width:120px;font-size:30px}}
+</style>
+<section id="contact"><div class="wrap">
+  <div class="who">
+    <div class="me" aria-hidden="true">ET<img src="img/photo.jpg" alt="" onerror="this.remove()"></div>
+    <div>
+      <h2><span>&gt;_</span> whoami</h2>
+      <p>I'm a product designer who measures twice and ships once. I turn support tickets, research and experiment results into flows people finish, and I build my own prototypes in code. Industrial design taught me how things are made; e-commerce taught me why people abandon them.</p>
+      <div class="cta" style="justify-content:flex-start">
+        <a class="btn d" href="mailto:ela.tofighi@gmail.com">ela.tofighi@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/elham-tofighi">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Elham Tofighi</footer>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scr={
+ track:'<div class="sk" style="width:55%"></div><div class="bx"><div class="sk" style="width:70%"></div><div class="sk hl" style="width:80%"></div></div><div class="bx"><div class="sk" style="width:60%"></div><div class="sk hl" style="width:35%"></div></div><div class="bx"><div class="sk"></div><div class="sk" style="width:50%"></div></div><div class="k"></div>',
+ pay:'<div class="sk" style="width:45%"></div><div class="bx" style="outline:2px solid var(--c)"><div class="sk" style="width:65%"></div></div><div class="bx"><div class="sk" style="width:55%"></div></div><div class="bx"><div class="sk" style="width:70%"></div></div><div class="bx"><div class="sk" style="width:40%"></div></div><div class="k"></div>',
+ price:'<div class="sk" style="width:50%"></div><div class="bx"><div class="sk" style="width:60%"></div><div class="sk hl" style="width:30%"></div></div><div class="bx"><div class="sk" style="width:60%"></div><div class="sk" style="width:30%"></div></div><div class="bx"><div class="sk"></div></div><div class="k"></div>',
+ cart:'<div class="sk" style="width:40%"></div><div class="bx"><div class="sk" style="width:70%"></div><div class="sk hl" style="width:30%"></div></div><div class="bx"><div class="sk" style="width:60%"></div><div class="sk" style="width:35%"></div></div><div class="bx"><div class="sk" style="width:65%"></div><div class="sk" style="width:30%"></div></div><div class="k"></div>',
+ app:'<div class="bx" style="height:90px;background:var(--c);opacity:.25"></div><div class="bx"><div class="sk" style="width:70%"></div></div><div class="bx"><div class="sk" style="width:55%"></div></div><div class="sk" style="width:60%"></div><div class="k"></div>'
+};
+const ph=(m,c,img)=>img?`<div class="ph"><img class="pimg" src="${img}" alt=""></div>`:`<div class="ph" style="--c:${c}"><div class="sc">${scr[m]}</div></div>`;
+const cases=[
+ {href:'order-tracking.html',img:'img/ot-detail-new.jpg',c:'#00a862',m:'track',co:'Digikala · Post-purchase',t:'Order list and order detail redesign',d:'Redesigned both pages for mobile and desktop from CX, UX research and operations data, with clear problem messages, multi-parcel tracking and transparent actions. Refund tracking and delivery claims shipped first, through A/B tests.',x:[['Refund follow-up contacts','−10%'],['Issues per shipment','up to −22.5%']]},
+ {href:'payment.html',img:'img/pay-new.jpg',c:'#2b6cf0',m:'pay',co:'Digikala · Checkout',t:'Payment page redesign',d:'Grouped a growing set of payment methods into three clear categories, with a reason shown for every method that can’t be used. Grid beat list in an A/B test.',x:[['Payment to Cart Close','~+3%'],['Successful payments','No drop']]},
+ {href:'cart.html',img:'img/shot-cart-top.jpg',c:'#ef5b3c',m:'cart',co:'Digikala · Cart',t:'Cart redesign',d:'Redesigned the cart around how people actually use it, as a list: a readable item card and a real home for saved lists. Version C of an A/B/C test won.',x:[['Cart to shipping','+6%'],['Lists entry point CTR','~+7%']]},
+ {href:'courier.html',img:'img/courier-batch.jpg',c:'#f2a516',m:'app',co:'SnappFood · Courier app',t:'Courier app redesign',d:'Rebuilt the courier app around the map, made batching several orders into one trip visible, and tested on the street, where sunlight, budget phones and gloves changed the design system.',x:[['Batched orders','+20%'],['Support calls','−9%']]}
+];
+document.getElementById('cases').innerHTML=cases.map(k=>`<article class="case"><div class="t"><small>${esc(k.co)}</small><h3>${esc(k.t)}</h3><p>${esc(k.d)}</p><div class="mx">${k.x.map(([a,b])=>`<div><span>${esc(a)}</span><strong>${esc(b)}</strong></div>`).join('')}</div>${k.href?`<a class="rd" href="${k.href}">Read case study →</a>`:'<span class="soon">Full case study coming soon</span>'}</div><div class="v">${ph(k.m,k.c,k.img)}</div></article>`).join('');
+const more=[
+ ['Digikala','Address redesign','Map-first address flow that checks the pin against the written address and asks for a fix before saving. Inaccurate addresses down 5 percentage points.'],
+ ['Digikala','3-hour delivery','Checkout flows aligned across three squads, with a unified address map. About 1,200 daily orders, +20% in phase 2.'],
+ ['Digikala','Credit price changes','Communicated two price changes on credit payments with no significant drop in completed orders; 70% of projected monthly savings in the first month.'],
+ ['Digikala Plus','Membership landing','Scalable benefits layout and a minimum-basket progress bar to protect delivery margins.'],
+ ['SnappFood','First purchase and referral','Discount and referral flows that contributed to an 8% increase in registrations.'],
+ ['JobVision','HR CanDo (ATS)','Applicant tracking system designed from scratch with HR teams, from interviews and think-aloud sessions to a tested, iterated recruitment flow. Later spun off as its own company.']
+];
+document.getElementById('more').innerHTML=more.map(([c,t,d])=>`<div><small>${esc(c)}</small><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+const jobs=[
+ ['Apr 2024 – Now','Senior Product Designer · Digikala','Iran’s largest e-commerce platform, 40M+ monthly users. Checkout, order management and Plus membership. Promoted to Senior in Dec 2025.'],
+ ['Dec 2021 – Mar 2024','Product Designer · SnappFood','Iran’s largest food delivery platform. Growth squad in the Customer tribe, then the Biker (courier) Experience squad.'],
+ ['Apr 2020 – Nov 2021','Product Designer · JobVision','Job board redesign and the HR CanDo applicant tracking system.'],
+ ['Sep 2019 – Apr 2020','UX Designer · RayaVision','Software for organizations and small businesses.'],
+ ['Jan 2018 – Sep 2019','UI/UX Designer · Ronak Software Group','Design systems and flows for clients including SnappFood and AsanPardakht.']
+];
+document.getElementById('jobs').innerHTML=jobs.map(([d,t,p],i)=>`<li><span class="n">${i+1}</span><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div><span class="d">${esc(d)}</span></li>`).join('');
+
+const G='$/@%#{}[]()|=+_*0123456789';
+const rnd=()=>G[Math.random()*G.length|0];
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scramble=(el,txt,dur)=>{if(red){el.textContent=txt;return}let f=0;const n=Math.ceil(dur/30);const t=setInterval(()=>{f++;el.innerHTML=[...txt].map((c,i)=>{const done=f/n>i/txt.length+.15;return done||c===' '?esc(c):(Math.random()<.5?'<s>'+esc(rnd())+'</s>':esc(rnd()))}).join('');if(f>=n){clearInterval(t);el.textContent=txt}},30)};
+const nm=document.getElementById('nm');
+nm.innerHTML=['Elham','Tofighi'].map(w=>[...w].map(c=>`<span data-c="${c}">${c}</span>`).join('')).join('<br>');
+const L=[...nm.querySelectorAll('span')];
+nm.addEventListener('pointermove',e=>{if(red)return;L.forEach(s=>{const r=s.getBoundingClientRect();const d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<r.height*.45&&!s.dataset.b){s.dataset.b=1;s.classList.add('x');s.textContent=rnd();let k=0;const t=setInterval(()=>{s.textContent=rnd();if(++k>5){clearInterval(t);s.classList.remove('x');s.textContent=s.dataset.c;delete s.dataset.b}},55)}})});
+const coarse=matchMedia('(hover: none)').matches||location.hash==='#touch';
+const glitch=s=>{if(s.dataset.b)return;s.dataset.b=1;s.classList.add('x');s.textContent=rnd();let k=0;const t=setInterval(()=>{s.textContent=rnd();if(++k>5){clearInterval(t);s.classList.remove('x');s.textContent=s.dataset.c;delete s.dataset.b}},55)};
+nm.addEventListener('pointerdown',e=>{if(red)return;L.forEach(glitch)});
+if(coarse&&!red)setInterval(()=>{const n=1+(Math.random()*3|0);for(let i=0;i<n;i++)glitch(L[Math.random()*L.length|0])},1400);
+const clk=document.getElementById('clk');
+const tick=()=>{};
+const intro=()=>{tick();document.querySelectorAll('[data-t]').forEach((el,i)=>setTimeout(()=>scramble(el,el.dataset.t,700),i*120))};
+const ld=document.getElementById('ld'),ln=document.getElementById('ldn'),lt=document.getElementById('ldt');
+if(red){ld.remove();intro()}else{
+const msg='Elham Tofighi\nSenior Product\nDesigner_Portfolio';let c=0;
+const ty=setInterval(()=>{c++;lt.innerHTML=esc(msg.slice(0,c))+'<i></i>';if(c>=msg.length)clearInterval(ty)},38);
+let v=0;const t=setInterval(()=>{v=Math.min(100,v+1+(Math.random()*4|0));ln.textContent=String(v).padStart(3,'0');if(v>=100){clearInterval(t);setTimeout(()=>{ld.classList.add('up');intro();setTimeout(()=>ld.remove(),900)},350)}},45)}
+const top=document.getElementById('top');
+const hio=new IntersectionObserver(([en])=>top.classList.toggle('on',!en.isIntersecting),{threshold:.05});hio.observe(document.getElementById('hero'));
+}
+</script>
+</body>
+</html>

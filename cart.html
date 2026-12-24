@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart case study</title>
+<meta name="claude:search" content="A product design case study about redesigning an e-commerce shopping cart around how people use it as a list. It covers behavioural research, a clearer item card, a lists entry point, revised banners and an A/B/C test where the third version won. Warm off-white page with large headings and phone screenshots. Also known as a UX case study or portfolio project page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f6f2,#0f0f10);--ink:light-dark(#1e1e2a,#ededf2);--mut:light-dark(#6b6d7b,#9a9cab);--card:light-dark(#efede7,#1b1b1e);--chip:light-dark(#fff,#26262a);--line:light-dark(#e1ded6,#2a2a2e);--g:#00a862;--gs:light-dark(#e3f5ec,#10251a);--r:#e5484d;--rs:light-dark(#fdecec,#2a1415);--a:#f2a516;--as:light-dark(#fdf3df,#2a2210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;letter-spacing:-.005em;overflow-x:clip}
+h1,h2,h3{font-family:"Funnel Display",Archivo,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:18px}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 16px}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
+.n{max-width:720px}
+section{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
+.k{font:13px/1.3 "JetBrains Mono",monospace;color:var(--mut);margin-bottom:14px;display:block}
+.mut{color:var(--mut)}
+.fa{font-family:Vazirmatn,sans-serif;direction:rtl;unicode-bidi:isolate}
+.todo{background:#fff3b0;color:#4a3b00;padding:0 4px;border-radius:4px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.draft{background:#1e1e2a;color:#f8f6f2;font:13px/1.4 "JetBrains Mono",monospace;padding:10px max(16px,4vw);text-align:center}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;gap:16px;height:60px}
+.bar a{text-decoration:none;font-weight:500}
+.bar b{font:600 17px "Funnel Display";margin-inline-end:auto}
+.toc{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;font-size:14px;color:var(--mut)}
+.toc a{flex:none;padding:6px 0}
+@media(max-width:800px){.toc{display:none}}
+.hd{padding-block:clamp(48px,7vw,96px) 40px}
+.hd h1{font-size:clamp(38px,6vw,68px);font-weight:700;max-width:16ch}
+.hd .lede{font:500 clamp(19px,2vw,23px)/1.45 Archivo;color:var(--mut);max-width:60ch;margin:22px 0 36px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:24px;border-top:1px solid var(--line)}
+.meta span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.meta div{font-size:15px;line-height:1.45}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.res div{background:var(--card);border-radius:20px;padding:22px}
+.res strong{display:block;font:700 clamp(34px,4vw,46px)/1 "Funnel Display";margin-bottom:8px}
+.res p{margin:0;font-size:15px;color:var(--mut);line-height:1.45}
+@media(max-width:760px){.meta{grid-template-columns:1fr 1fr}.res{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:start}
+.shot{background:var(--card);border-radius:24px;padding:24px;display:flex;justify-content:center}
+.shot.duo{gap:14px}.shot.duo img{width:calc(50% - 7px)}
+.shot img{width:min(280px,100%);border-radius:18px;box-shadow:0 20px 30px -20px rgba(0,0,0,.4);display:block}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px;text-align:center}
+.q{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:24px 0;font:500 19px/1.45 Archivo}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.src{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 32px}
+.src span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.th div{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.th h3{font-size:19px}
+.th p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+.th blockquote{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
+@media(max-width:860px){.th{grid-template-columns:1fr 1fr}}@media(max-width:560px){.th{grid-template-columns:1fr}}
+.ins{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(28px,5vw,56px)}
+.ins h2{max-width:22ch}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.qs div{border-top:2px solid var(--g);padding-top:12px;font:600 19px/1.3 "Funnel Display"}
+.qs small{display:block;font:400 14px/1.45 Archivo;opacity:.7;margin-top:6px}
+@media(max-width:760px){.qs{grid-template-columns:1fr 1fr}}
+.fun{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.4fr);gap:16px;align-items:center;margin-top:32px}
+.cloud{display:flex;flex-wrap:wrap;gap:5px;max-height:320px;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.cloud span{font:12px/1.3 "JetBrains Mono",monospace;background:var(--card);padding:4px 7px;border-radius:6px;color:var(--mut)}
+.arr{font:700 34px "Funnel Display";text-align:center;color:var(--mut)}
+.path{display:grid;gap:8px}
+.path .st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--gs);border-radius:14px;padding:12px 14px}
+.path .st b{width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:600 14px Archivo}
+.path .st div{font-weight:600;line-height:1.35}.path .st small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.path .pb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.path .pb div{background:var(--rs);border-radius:14px;padding:12px 14px;font-weight:600;line-height:1.35}
+.path .pb small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+@media(max-width:760px){.fun{grid-template-columns:1fr}.arr{transform:rotate(90deg)}}
+.bm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.bm div{background:var(--card);border-radius:20px;padding:20px}
+.bm h3{font-size:18px;margin-bottom:6px}
+.bm p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+@media(max-width:860px){.bm{grid-template-columns:1fr 1fr}}@media(max-width:480px){.bm{grid-template-columns:1fr}}
+.anat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:28px}
+.layers{display:grid;gap:10px;counter-reset:l;position:sticky;top:84px}
+.mk{position:relative;width:min(300px,100%)}.mk img{width:100%!important}
+.mk i{position:absolute;left:-14px;width:30px;height:30px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 15px "Funnel Display";font-style:normal;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.mk i.pc{background:var(--a);color:#1e1e2a}
+@media(max-width:760px){.layers{position:static}}
+.layers div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--card);border-radius:18px;padding:18px}
+.layers div::before{counter-increment:l;content:counter(l);width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 17px "Funnel Display"}
+.layers div.pc{background:var(--as)}.layers div.pc::before{background:var(--a);color:#1e1e2a}
+.layers h3{font-size:18px;margin-bottom:4px}
+.layers p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+@media(max-width:760px){.anat{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.gal figure{margin:0;background:var(--card);border-radius:22px;padding:14px 14px 4px}
+.gal img{width:100%;display:block;border-radius:14px;box-shadow:0 14px 24px -18px rgba(0,0,0,.45)}
+.gal figcaption{text-align:left;font-size:14px;line-height:1.45;margin:12px 2px}
+.gal figcaption b{color:var(--ink)}
+@media(max-width:900px){.gal{grid-template-columns:1fr 1fr}}
+.pcx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start;margin-top:28px}
+.pcard{background:var(--chip);border-radius:22px;padding:22px;box-shadow:0 20px 40px -30px rgba(0,0,0,.4);border:1px solid var(--line)}
+.pcard .tag{display:inline-block;background:var(--as);color:light-dark(#7a5200,#f2c46a);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.pcard h3{font-size:20px;margin-bottom:6px}
+.pcard p{color:var(--mut);font-size:15px;margin-bottom:14px}
+.pcard .act{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px}
+.ann{display:grid;gap:10px;margin-top:16px}
+.ann div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:15px}
+.ann b{font-weight:600}
+.rules{display:grid;gap:14px}
+.rules div{border-top:1px solid var(--line);padding-top:14px}
+.rules h3{font-size:18px;margin-bottom:4px}
+.rules p{margin:0;color:var(--mut);font-size:15px}
+.sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.sc span{border-radius:999px;padding:7px 14px;font-size:14px;background:var(--card)}
+@media(max-width:760px){.pcx{grid-template-columns:1fr}}
+.rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.rounds>div{background:var(--card);border-radius:22px;padding:24px}
+.rounds h3{margin-bottom:10px}
+.rounds ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px;display:grid;gap:8px}
+.rounds li b{color:var(--ink);font-weight:600}
+.evo{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px 0 24px;padding-bottom:6px}
+.evo figure{flex:1 0 170px;margin:0;scroll-snap-align:start}
+.evo img{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
+.evo figcaption{font-size:14px;line-height:1.4;color:var(--mut);margin-top:10px;text-align:left}
+.evo figcaption b{display:block;color:var(--ink);font-weight:600}
+.tasks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tasks span{font:13px/1.3 "JetBrains Mono",monospace;background:var(--chip);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+@media(max-width:760px){.rounds{grid-template-columns:1fr}}
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.tr div{border-top:3px solid var(--ink);padding-top:14px}
+.tr h3{font-size:19px;margin-bottom:6px}
+.tr p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:760px){.tr{grid-template-columns:1fr}}
+.imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.imp>div{background:var(--card);border-radius:22px;padding:24px}
+.imp .tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--gs);color:light-dark(#00703f,#5fe0a3);margin-bottom:12px}
+.imp strong{display:block;font:700 40px/1 "Funnel Display";margin:6px 0 8px}
+.imp p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.next{margin-top:12px;background:var(--ink);color:var(--bg);border-radius:22px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.next p{opacity:.8;margin:0;font-size:15px}
+@media(max-width:760px){.imp,.next{grid-template-columns:1fr}}
+.ref{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.ref h3{font-size:19px;margin-bottom:6px}
+.ref p{margin:0;color:var(--mut);font-size:15px}
+.end{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.end a{text-decoration:none;font-weight:600}
+@media(max-width:760px){.ref{grid-template-columns:1fr}}
+
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.flow>div{background:var(--card);border-radius:20px;padding:22px}
+.flow h3{font-size:19px;margin-bottom:8px}
+.flow p{margin:0;color:var(--mut);font-size:15px}
+.flow blockquote{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.abc div{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.abc b{font:700 34px/1 "Funnel Display"}
+.abc h3{font-size:19px}
+.abc p{margin:0;color:var(--mut);font-size:15px}
+.abc .win{background:var(--gs);outline:2px solid var(--g);outline-offset:-2px}
+.abc em{font-style:normal;align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--chip)}
+.duo2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,56px);align-items:center;margin-top:28px}
+.wide{margin:28px 0 0;background:var(--card);border-radius:24px;padding:18px}
+.wide img{width:100%;display:block;border-radius:14px}
+.wide figcaption{text-align:left}
+.ban4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.ban4 figure{margin:0;background:var(--card);border-radius:20px;padding:12px 12px 4px}
+.ban4 img{width:100%;display:block;border-radius:12px;box-shadow:0 12px 20px -16px rgba(0,0,0,.4)}
+.ban4 figcaption{font-size:14px;line-height:1.4;margin:10px 2px;text-align:start}
+.ban4 b{color:var(--ink)}
+@media(max-width:760px){.ban4{grid-template-columns:1fr 1fr}}
+.ban{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:14px;margin-top:28px;align-items:start}
+.ban figure{margin:0;background:var(--card);border-radius:22px;padding:14px}
+.ban img{width:100%;display:block;border-radius:12px}
+.ban figcaption{text-align:left;font-size:14px;margin:10px 2px 0}
+@media(max-width:860px){.flow,.abc{grid-template-columns:1fr}.duo2,.ban{grid-template-columns:1fr}}
+</style><style>
+.dec{display:grid;gap:14px;margin-top:32px}
+.d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);background:var(--card);border-radius:26px;padding:clamp(22px,3.4vw,40px)}
+.d .no{display:inline-block;font:13px/1 "JetBrains Mono",monospace;color:var(--mut)}
+.d h3{font-size:clamp(22px,2.4vw,30px);line-height:1.12;margin:12px 0 14px}
+.d .lead{color:var(--mut);font-size:16px;margin:0}
+.d dl{margin:0}
+.d dt{font:12px/1.2 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.d dt.ev{color:light-dark(#00703f,#5fe0a3)}
+.d dt.by{color:light-dark(#8a5a00,#f2c46a)}
+.d dd{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.55}
+.d dd:last-child{margin:0;padding:0;border:0}
+.d.hi{background:var(--ink);color:var(--bg)}
+.d.hi .lead,.d.hi .no,.d.hi dt{color:color-mix(in srgb,var(--bg) 62%,transparent)}
+.d.hi dt.ev{color:#5fe0a3}.d.hi dt.by{color:#f2c46a}
+.d.hi dd{border-color:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;max-width:620px}
+.pair figure{margin:0;background:var(--card);border-radius:22px;padding:14px 14px 4px}
+.pair img{width:100%;display:block;border-radius:14px;box-shadow:0 14px 24px -18px rgba(0,0,0,.45)}
+.pair figcaption{text-align:start;font-size:14px;margin:12px 2px}
+.pair b{color:var(--ink)}
+.pair .win{outline:3px solid var(--g);outline-offset:-3px}
+.thl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:24px}
+.thl div{border-top:1px solid var(--line);padding:14px 0}
+.thl b{display:block;font:600 17px/1.3 "Funnel Display";margin-bottom:4px}
+.thl span{font-size:15px;color:var(--mut);line-height:1.5}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:14px;border:1px dashed var(--line);border-radius:20px;padding:18px 20px;font-size:15.5px}
+.note i{font:12px/1.2 "JetBrains Mono",monospace;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding-top:4px}
+@media(max-width:760px){.d,.thl{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:6px}}
+</style>
+<div class="bar"><div class="w"><a href="index.html#work">← Work</a><b>Elham Tofighi</b><nav class="toc"><a href="#problem">Problem</a><a href="#decisions">Decisions</a><a href="#test">A/B/C test</a><a href="#impact">Impact</a></nav></div></div>
+
+<header class="w hd">
+  <span class="k">Digikala · Cart</span>
+  <h1>A cart people use as a list, designed like one</h1>
+  <p class="lede">By watching people use the cart, I found they treat it as a shopping list, not a checkout queue. I redesigned it around that behaviour, gave lists a home of their own, and let a live test shape the final version. The third variant, built from the second's feedback, won.</p>
+  <div class="meta">
+    <div><span>Role</span>Product Designer: problem definition, behavioural research, design and test iterations</div>
+    <div><span>Partners</span>Product manager, UX Research, CX and Support, OMC engineering</div>
+    <div><span>Scope</span>Cart, item card, lists and banners, mobile and desktop</div>
+    <div><span>Timeline</span>About 1.5 months, including usability testing and an A/B/C test</div>
+  </div>
+  <div class="res">
+    <div><strong>+6%</strong><p>cart-to-shipping conversion for the winning version</p></div>
+    <div><strong>~7%</strong><p>higher click-through on the new lists entry point, which replaced the next-cart tab</p></div>
+    <div><strong>More items</strong><p>moved from saved lists back into the cart, after lists appeared at the end of the cart</p></div>
+  </div>
+</header>
+
+<section id="problem"><div class="w">
+  <div class="n">
+    <span class="k">01 · Problem</span>
+    <h2>Watching 12 people manage a cart</h2>
+    <p>With UX Research, I ran a behavioural study of the existing cart with 12 participants, then combined it with CX and Support feedback and Clarity session recordings. Three problems mattered most:</p>
+  </div>
+  <div class="thl">
+    <div><b>"Which one did I pick?"</b><span>One variant property and a small image, so items were hard to recognise</span></div>
+    <div><b>A hidden second cart</b><span>"Next cart" sat in a tab few people found, and couldn't hold other lists</span></div>
+    <div><b>Doubt instead of confidence</b><span>Delivery labels read as options, not facts; banners didn't say what they offered</span></div>
+  </div>
+</div></section>
+
+<section id="insight"><div class="w">
+  <div class="ins">
+    <span class="k" style="color:inherit;opacity:.6">02 · The insight</span>
+    <h2>The cart isn't a checkout queue. It's a list.</h2>
+    <p style="max-width:64ch;opacity:.85">People add everything to the cart: things to buy now, to compare, or not to lose. When it's time to pay, they move the rest out one item at a time. So lists had to become first-class, and every item had to be understandable at a glance.</p>
+  </div>
+</div></section>
+
+<section id="decisions"><div class="w">
+  <div class="n">
+    <span class="k">03 · Key decisions</span>
+    <h2>Three calls that shaped the cart</h2>
+  </div>
+  <div class="dec">
+    <div class="d hi">
+      <div><span class="no">01</span><h3>Take "next cart" out of the cart</h3><p class="lead">The two-tab cart became a single list of items. Next cart moved to its own lists entry point in the header, alongside favourites, and saved lists now also wait at the end of the cart.</p></div>
+      <dl>
+        <dt>Why</dt><dd>What you're buying now and what you've saved for later shouldn't carry equal weight. As its own space, lists can grow to new types without crowding checkout.</dd>
+        <dt class="ev">Evidence</dt><dd>~7% higher click-through on the lists entry point, and more items moved from lists back into the cart.</dd>
+      </dl>
+    </div>
+    <div class="d">
+      <div><span class="no">02</span><h3>Make every item recognisable at a glance</h3><p class="lead">A bigger image, every chosen variant instead of one, the delivery speed as a clear badge and "buy later" on each item.</p></div>
+      <dl>
+        <dt>Why</dt><dd>Each change answers a problem we watched happen in the study, not a visual preference.</dd>
+        <dt class="ev">Evidence</dt><dd>When the live redesign showed people still wanted to know the seller, we added it, and that version won with +6%.</dd>
+      </dl>
+    </div>
+    <div class="d">
+      <div><span class="no">03</span><h3>Three promotions, one rotating slot</h3><p class="lead">Free shipping, the Mehr charity campaign and Digikala Plus used to stack. Now they share one shorter slot that rotates every 10 seconds and can be swiped.</p></div>
+      <dl>
+        <dt>Trade-off</dt><dd>Each banner is on screen only part of the time. In exchange, more cart items fit in the first view, and each banner says its benefit plainly.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="anat">
+    <figure style="margin:0"><div class="shot"><div class="mk"><img src="img/cart-full.jpg" alt="Full redesigned cart: lists icon in the header, banner slot, item cards with large image, full variant and seller, buy-later link, unavailable item states, recommendations and the customer's lists at the end"><i style="top:3%">1</i><i style="top:6.1%">2</i><i style="top:11.7%">3</i><i style="top:31%">4</i><i style="top:78%">5</i></div></div><figcaption>The redesigned cart, top to bottom</figcaption></figure>
+    <div class="layers">
+      <div><span><h3>Lists entry point</h3><p>Next cart and favourites behind one icon, separate from the cart.</p></span></div>
+      <div><span><h3>One banner slot</h3><p>Three promotions rotating, each stating its benefit.</p></span></div>
+      <div><span><h3>A readable item card</h3><p>Image, full variant, seller, delivery badge and buy later.</p></span></div>
+      <div><span><h3>Problems with a way forward</h3><p>Out of stock: pick another seller, get notified or see similar items.</p></span></div>
+      <div><span><h3>Your lists, at the end</h3><p>Saved items ready to bring back.</p></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="test"><div class="w">
+  <div class="n">
+    <span class="k">04 · Testing</span>
+    <h2>An A/B/C test where C came from B's feedback</h2>
+    <p>We didn't treat the test as a single verdict. Feedback from the live redesign showed one clear gap, so we built a third variant and added it to the running test.</p>
+  </div>
+  <div class="abc">
+    <div><em>Control</em><b>A</b><h3>The existing cart</h3><p>Two tabs, compact item card, one variant property.</p></div>
+    <div><em>Redesign</em><b>B</b><h3>The new cart</h3><p>Single list, readable item card, lists entry point, one banner slot.</p></div>
+    <div class="win"><em>Winner</em><b>C</b><h3>B plus the seller</h3><p>The seller on every item card, so customers decide with confidence.</p></div>
+  </div>
+</div></section>
+
+<section id="impact"><div class="w">
+  <div class="n">
+    <span class="k">05 · Impact</span>
+    <h2>More orders started, and lists finally found</h2>
+  </div>
+  <div class="imp">
+    <div><span class="tag">Conversion</span><h3>Cart to shipping</h3><strong>+6%</strong><p>for version C against the control, statistically significant.</p></div>
+    <div><span class="tag">Discovery</span><h3>Lists entry point</h3><strong>~7%</strong><p>higher click-through than the next-cart tab it replaced, and more items moved from lists back into the cart.</p></div>
+  </div>
+  <div class="next">
+    <div><h3 style="margin-bottom:8px">The best idea, parked on purpose</h3><p>The full answer to "cart as a list" is ticking only the items to buy now. I designed it, but it needs multi-basket support on the backend.</p></div>
+    <div><h3 style="margin-bottom:8px">Why ship without it</h3><p>Waiting would have delayed everything else. The new structure is ready for selection the day the backend is.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <span class="k">06 · Reflection</span>
+  <h2>What I'd take to the next project</h2>
+  <div class="ref">
+    <div><h3>Design for the behaviour you see</h3><p>The cart-as-list insight came from watching people, not from analytics alone, and it shaped every decision.</p></div>
+    <div><h3>Let a test teach you</h3><p>B's feedback became C, and C won. An experiment is a conversation with users, not just a verdict.</p></div>
+    <div><h3>Know when to park the best idea</h3><p>Shipping what was ready, and leaving room for selection, delivered value sooner.</p></div>
+  </div>
+  <div class="end"><a href="index.html#work">← Back to all work</a><a href="index.html#contact">Get in touch →</a></div>
+</div></section>
+
+</body>
+</html>

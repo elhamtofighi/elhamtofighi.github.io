@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order tracking case study</title>
+<meta name="claude:search" content="A product design case study about redesigning order tracking for a large e-commerce app. It walks through problem definition from support data, simplifying operational statuses, a reusable problem communication pattern, two rounds of usability testing and measured impact. Warm off-white page with large headings, diagrams and phone screenshots. Also known as a UX case study or portfolio project page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f6f2,#0f0f10);--ink:light-dark(#1e1e2a,#ededf2);--mut:light-dark(#6b6d7b,#9a9cab);--card:light-dark(#efede7,#1b1b1e);--chip:light-dark(#fff,#26262a);--line:light-dark(#e1ded6,#2a2a2e);--g:#00a862;--gs:light-dark(#e3f5ec,#10251a);--r:#e5484d;--rs:light-dark(#fdecec,#2a1415);--a:#f2a516;--as:light-dark(#fdf3df,#2a2210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;letter-spacing:-.005em;overflow-x:clip}
+h1,h2,h3{font-family:"Funnel Display",Archivo,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:18px}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 16px}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
+.n{max-width:720px}
+section{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
+.k{font:13px/1.3 "JetBrains Mono",monospace;color:var(--mut);margin-bottom:14px;display:block}
+.mut{color:var(--mut)}
+.fa{font-family:Vazirmatn,sans-serif;direction:rtl;unicode-bidi:isolate}
+.todo{background:#fff3b0;color:#4a3b00;padding:0 4px;border-radius:4px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.draft{background:#1e1e2a;color:#f8f6f2;font:13px/1.4 "JetBrains Mono",monospace;padding:10px max(16px,4vw);text-align:center}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;gap:16px;height:60px}
+.bar a{text-decoration:none;font-weight:500}
+.bar b{font:600 17px "Funnel Display";margin-inline-end:auto}
+.toc{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;font-size:14px;color:var(--mut)}
+.toc a{flex:none;padding:6px 0}
+@media(max-width:800px){.toc{display:none}}
+</style><style>
+.hd{padding-block:clamp(48px,7vw,96px) 40px}
+.hd h1{font-size:clamp(38px,6vw,68px);font-weight:700;max-width:16ch}
+.hd .lede{font:500 clamp(19px,2vw,23px)/1.45 Archivo;color:var(--mut);max-width:60ch;margin:22px 0 36px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:24px;border-top:1px solid var(--line)}
+.meta span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.meta div{font-size:15px;line-height:1.45}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.res div{background:var(--card);border-radius:20px;padding:22px}
+.res strong{display:block;font:700 clamp(34px,4vw,46px)/1 "Funnel Display";margin-bottom:8px}
+.res p{margin:0;font-size:15px;color:var(--mut);line-height:1.45}
+@media(max-width:760px){.meta{grid-template-columns:1fr 1fr}.res{grid-template-columns:1fr}}
+</style><style>
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:start}
+.shot{background:var(--card);border-radius:24px;padding:24px;display:flex;justify-content:center}
+.shot.duo{gap:14px}.shot.duo img{width:calc(50% - 7px)}
+.shot img{width:min(280px,100%);border-radius:18px;box-shadow:0 20px 30px -20px rgba(0,0,0,.4);display:block}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px;text-align:center}
+.q{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:24px 0;font:500 19px/1.45 Archivo}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style><style>
+.src{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 32px}
+.src span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.th div{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.th h3{font-size:19px}
+.th p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+.th blockquote{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
+@media(max-width:860px){.th{grid-template-columns:1fr 1fr}}@media(max-width:560px){.th{grid-template-columns:1fr}}
+</style><style>
+.ins{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(28px,5vw,56px)}
+.ins h2{max-width:22ch}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.qs div{border-top:2px solid var(--g);padding-top:12px;font:600 19px/1.3 "Funnel Display"}
+.qs small{display:block;font:400 14px/1.45 Archivo;opacity:.7;margin-top:6px}
+@media(max-width:760px){.qs{grid-template-columns:1fr 1fr}}
+</style><style>
+.fun{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.4fr);gap:16px;align-items:center;margin-top:32px}
+.cloud{display:flex;flex-wrap:wrap;gap:5px;max-height:320px;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.cloud span{font:12px/1.3 "JetBrains Mono",monospace;background:var(--card);padding:4px 7px;border-radius:6px;color:var(--mut)}
+.arr{font:700 34px "Funnel Display";text-align:center;color:var(--mut)}
+.path{display:grid;gap:8px}
+.path .st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:12px 14px}
+.path .st b{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 14px Archivo}
+.path .st div{font-weight:600;line-height:1.35}.path .st small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.path .pb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.path .pb div{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;line-height:1.35}
+.path .pb small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+@media(max-width:760px){.fun{grid-template-columns:1fr}.arr{transform:rotate(90deg)}}
+</style><style>
+.bm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.bm div{background:var(--card);border-radius:20px;padding:20px}
+.bm h3{font-size:18px;margin-bottom:6px}
+.bm p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+@media(max-width:860px){.bm{grid-template-columns:1fr 1fr}}@media(max-width:480px){.bm{grid-template-columns:1fr}}
+</style><style>
+.anat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:28px}
+.layers{display:grid;gap:10px;counter-reset:l;position:sticky;top:84px}
+.mk{position:relative;width:min(300px,100%)}.mk img{width:100%!important}
+.mk i{position:absolute;left:-14px;width:30px;height:30px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 15px "Funnel Display";font-style:normal;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.mk i.pc{background:var(--a);color:#1e1e2a}
+@media(max-width:760px){.layers{position:static}}
+.layers div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--card);border-radius:18px;padding:18px}
+.layers div::before{counter-increment:l;content:counter(l);width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 17px "Funnel Display"}
+.layers div.pc{background:var(--as)}.layers div.pc::before{background:var(--a);color:#1e1e2a}
+.layers h3{font-size:18px;margin-bottom:4px}
+.layers p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+@media(max-width:760px){.anat{grid-template-columns:1fr}}
+</style><style>
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.gal figure{margin:0;background:var(--card);border-radius:22px;padding:14px 14px 4px}
+.gal img{width:100%;display:block;border-radius:14px;box-shadow:0 14px 24px -18px rgba(0,0,0,.45)}
+.gal figcaption{text-align:left;font-size:14px;line-height:1.45;margin:12px 2px}
+.gal figcaption b{color:var(--ink)}
+@media(max-width:900px){.gal{grid-template-columns:1fr 1fr}}
+.pcx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start;margin-top:28px}
+.pcard{background:var(--chip);border-radius:22px;padding:22px;box-shadow:0 20px 40px -30px rgba(0,0,0,.4);border:1px solid var(--line)}
+.pcard .tag{display:inline-block;background:var(--as);color:light-dark(#7a5200,#f2c46a);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.pcard h3{font-size:20px;margin-bottom:6px}
+.pcard p{color:var(--mut);font-size:15px;margin-bottom:14px}
+.pcard .act{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px}
+.ann{display:grid;gap:10px;margin-top:16px}
+.ann div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:15px}
+.ann b{font-weight:600}
+.rules{display:grid;gap:14px}
+.rules div{border-top:1px solid var(--line);padding-top:14px}
+.rules h3{font-size:18px;margin-bottom:4px}
+.rules p{margin:0;color:var(--mut);font-size:15px}
+.sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.sc span{border-radius:999px;padding:7px 14px;font-size:14px;background:var(--card)}
+@media(max-width:760px){.pcx{grid-template-columns:1fr}}
+</style><style>
+.rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.rounds>div{background:var(--card);border-radius:22px;padding:24px}
+.rounds h3{margin-bottom:10px}
+.rounds ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px;display:grid;gap:8px}
+.rounds li b{color:var(--ink);font-weight:600}
+.evo{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px 0 24px;padding-bottom:6px}
+.evo figure{flex:1 0 170px;margin:0;scroll-snap-align:start}
+.evo img{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
+.evo figcaption{font-size:14px;line-height:1.4;color:var(--mut);margin-top:10px;text-align:left}
+.evo figcaption b{display:block;color:var(--ink);font-weight:600}
+.tasks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tasks span{font:13px/1.3 "JetBrains Mono",monospace;background:var(--chip);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+@media(max-width:760px){.rounds{grid-template-columns:1fr}}
+</style><style>
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.tr div{border-top:3px solid var(--ink);padding-top:14px}
+.tr h3{font-size:19px;margin-bottom:6px}
+.tr p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:760px){.tr{grid-template-columns:1fr}}
+</style><style>
+.imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.imp>div{background:var(--card);border-radius:22px;padding:24px}
+.imp .tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--gs);color:light-dark(#00703f,#5fe0a3);margin-bottom:12px}
+.imp strong{display:block;font:700 40px/1 "Funnel Display";margin:6px 0 8px}
+.imp p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.next{margin-top:12px;background:var(--ink);color:var(--bg);border-radius:22px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.next p{opacity:.8;margin:0;font-size:15px}
+@media(max-width:760px){.imp,.next{grid-template-columns:1fr}}
+</style><style>
+.ref{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.ref h3{font-size:19px;margin-bottom:6px}
+.ref p{margin:0;color:var(--mut);font-size:15px}
+.end{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.end a{text-decoration:none;font-weight:600}
+@media(max-width:760px){.ref{grid-template-columns:1fr}}
+</style><style>
+.dec{display:grid;gap:14px;margin-top:32px}
+.d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);background:var(--card);border-radius:26px;padding:clamp(22px,3.4vw,40px)}
+.d .no{display:inline-block;font:13px/1 "JetBrains Mono",monospace;color:var(--mut)}
+.d h3{font-size:clamp(22px,2.4vw,30px);line-height:1.12;margin:12px 0 14px}
+.d .lead{color:var(--mut);font-size:16px;margin:0}
+.d dl{margin:0}
+.d dt{font:12px/1.2 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.d dt.ev{color:light-dark(#00703f,#5fe0a3)}
+.d dt.by{color:light-dark(#8a5a00,#f2c46a)}
+.d dd{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.55}
+.d dd:last-child{margin:0;padding:0;border:0}
+.d.hi{background:var(--ink);color:var(--bg)}
+.d.hi .lead,.d.hi .no,.d.hi dt{color:color-mix(in srgb,var(--bg) 62%,transparent)}
+.d.hi dt.ev{color:#5fe0a3}.d.hi dt.by{color:#f2c46a}
+.d.hi dd{border-color:color-mix(in srgb,var(--bg) 18%,transparent)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;max-width:620px}
+.pair figure{margin:0;background:var(--card);border-radius:22px;padding:14px 14px 4px}
+.pair img{width:100%;display:block;border-radius:14px;box-shadow:0 14px 24px -18px rgba(0,0,0,.45)}
+.pair figcaption{text-align:start;font-size:14px;margin:12px 2px}
+.pair b{color:var(--ink)}
+.pair .win{outline:3px solid var(--g);outline-offset:-3px}
+.thl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:24px}
+.thl div{border-top:1px solid var(--line);padding:14px 0}
+.thl b{display:block;font:600 17px/1.3 "Funnel Display";margin-bottom:4px}
+.thl span{font-size:15px;color:var(--mut);line-height:1.5}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:14px;border:1px dashed var(--line);border-radius:20px;padding:18px 20px;font-size:15.5px}
+.note i{font:12px/1.2 "JetBrains Mono",monospace;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding-top:4px}
+@media(max-width:760px){.d,.thl{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:6px}}
+</style>
+<div class="bar"><div class="w"><a href="index.html#work">← Work</a><b>Elham Tofighi</b><nav class="toc"><a href="#problem">Problem</a><a href="#decisions">Decisions</a><a href="#pattern">Pattern</a><a href="#testing">Validation</a><a href="#impact">Impact</a></nav></div></div>
+
+<header class="w hd">
+  <span class="k">Digikala · Order Tracking Hub</span>
+  <h1>One language for everything that can go wrong with an order</h1>
+  <p class="lede">Digikala's order pages exposed more than 60 internal logistics statuses, so when something went wrong, customers called support. I owned the problem definition, turned those statuses into a model customers understand, designed one pattern for explaining any problem, and used usability evidence to change two stakeholder decisions.</p>
+  <div class="meta">
+    <div><span>Role</span>Product Designer, owner of problem definition and end-to-end design</div>
+    <div><span>Partners</span>PM, CX, UX Research; Shopping, Operations and Support tribes</div>
+    <div><span>Scope</span>Order list and order detail, mobile and desktop</div>
+    <div><span>Timeline</span>5 months of problem definition, solution design and cross-team alignment; now in development, with parts already shipped via A/B tests</div>
+  </div>
+  <div class="res">
+    <div><strong>30%</strong><p>click-through on the new refund tracking entry point</p></div>
+    <div><strong>−10%</strong><p>refund follow-up support contacts after launching refund tracking</p></div>
+    <div><strong>−10.6 to −22.5%</strong><p>issues per shipment across key contact reasons, from self-service delivery claims (A/B tests)</p></div>
+  </div>
+</header>
+
+<section id="problem"><div class="w two">
+  <div class="n">
+    <span class="k">01 · Problem</span>
+    <h2>Customers were reading our operations</h2>
+    <p>After payment, an order passes through sellers, warehouses, distribution centres and five kinds of courier, each with its own status names. Those names went straight to customers: <span class="fa">«پردازش انبار»</span> (warehouse processing) or <span class="fa">«لغو سیستمی»</span> (system cancellation), with no idea whether that was good news.</p>
+    <p>The cost showed up in one number, <strong>issues per shipment</strong>: support calls and tickets for every shipment delivered. It became the project's north-star metric.</p>
+    <p>I owned the problem definition. I pulled every post-purchase signal I could find, from CX insights, tickets, agents, bug reports and app reviews, into about <strong>150 issues</strong>, and clustered them with CX into six themes until the team agreed nothing was missing.</p>
+  </div>
+  <figure style="margin:0"><div class="shot duo"><img src="img/ot-list-old.jpg" alt="Previous order list: tabs by status and a card per order showing only status, order code, date, price and product thumbnails"><img src="img/ot-detail-old.jpg" alt="Previous order detail: a long list of order fields, with personal details blurred"></div><figcaption>Before: one status per order and a long form of fields. Personal details blurred.</figcaption></figure>
+</div>
+<div class="w">
+  <div class="thl">
+    <div><b>Statuses nobody understood</b><span>Internal labels, and the next step read as the current one</span></div>
+    <div><b>Silence during delays</b><span>Days at one step with no explanation</span></div>
+    <div><b>Split shipments</b><span>Part of an order missing, with no reason given</span></div>
+    <div><b>Failed deliveries</b><span>"I was home the whole time and it says I didn't answer."</span></div>
+    <div><b>Money after cancellation</b><span>If, when and where a refund would arrive</span></div>
+    <div><b>Actions that silently fail</b><span>Edit address and time disabled without a reason</span></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="ins">
+    <span class="k" style="color:inherit;opacity:.6">02 · The insight</span>
+    <h2>Every theme came down to four questions</h2>
+    <p style="max-width:62ch;opacity:.85">If the page answered them at a glance, the reason to call disappeared. Amazon, Noon, Trendyol and Uber Eats each answered some of them well, but none had a consistent way to explain a problem. That gap became the core of the project.</p>
+    <div class="qs">
+      <div>Where is it?<small>Which stage, in words a customer uses</small></div>
+      <div>When will it arrive?<small>A precise ETA, not a status code</small></div>
+      <div>Is anything wrong?<small>Said plainly, before they have to ask</small></div>
+      <div>What can I do?<small>The right action, right there</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="decisions"><div class="w">
+  <div class="n">
+    <span class="k">03 · Key decisions</span>
+    <h2>Three calls that shaped the redesign</h2>
+  </div>
+  <div class="dec">
+    <div class="d">
+      <div><span class="no">01</span><h3>From 60+ system statuses to 6 stages and 4 kinds of problem</h3><p class="lead">With the PM, I mapped every operational status to what it means for the customer. Internal hand-offs disappeared, synonyms merged, and everything that can go wrong became four general problem types.</p></div>
+      <dl>
+        <dt>Why</dt><dd>Customers need meaning, not the warehouse's vocabulary. One happy path with variants per delivery method covers every shipment type.</dd>
+        <dt>Trade-off</dt><dd>General problem types are less precise than the operational reason. We wrote them to say what it means and what happens next, so precision moved from the cause to the consequence.</dd>
+        <dt class="ev">Evidence</dt><dd>CX signed off that all ~150 scenarios fit the model.</dd>
+      </dl>
+    </div>
+    <div class="d hi">
+      <div><span class="no">02</span><h3>Keep the order. Show its shipments inside it.</h3><p class="lead">The initial decision was to make all of order tracking shipment-based: every parcel as its own top-level item.</p></div>
+      <dl>
+        <dt class="by">How I changed it</dt><dd>I designed the usability questions to test it, and the results showed that exposing shipments alone wouldn't help. Address, payment details and discount codes still belong to the order, so people lost track of what they had bought. I used those results to convince stakeholders to keep the order as the anchor on the list, with its shipments grouped under it.</dd>
+        <dt class="ev">Result</dt><dd>Customers always know which order they're looking at, and each shipment still has its own status, ETA and actions.</dd>
+      </dl>
+    </div>
+    <div class="d">
+      <div><span class="no">03</span><h3>One pattern for every kind of trouble</h3><p class="lead">Problems used to be hidden or shown as raw status changes. I designed Problem Communication: a single component every problem uses, on the list and on the shipment page.</p></div>
+      <dl>
+        <dt>Why</dt><dd>Customers learn it once. If they see it, something needs their attention; if they don't, everything is on track.</dd>
+        <dt>Scale</dt><dd>Eight problem types use it today, from supply delays to failed deliveries. A new problem type needs copy, not a new design.</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="k" style="margin:40px 0 0">The status model: a sample of the 60+ system statuses, and what customers see now</p>
+  <div class="fun">
+    <div class="cloud" id="cloud" aria-label="Sample of the original system statuses"></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="path">
+      <div class="st"><b>1</b><div>Order placed<small>Payment complete, order being checked</small></div></div>
+      <div class="st"><b>2</b><div>Getting your items<small>Picked in the warehouse or supplied by sellers</small></div></div>
+      <div class="st"><b>3</b><div>Packing<small>Sorted and packed for shipping</small></div></div>
+      <div class="st"><b>4</b><div>On the way to your area<small>Distribution centre, post office or locker</small></div></div>
+      <div class="st"><b>5</b><div>Out for delivery<small>Digikala courier, post, freight or seller courier</small></div></div>
+      <div class="st"><b>6</b><div>Delivered<small>At your door, or picked up from a locker</small></div></div>
+      <div class="pb">
+        <div>Shipment cancelled<small>Any reason, said generally</small></div>
+        <div>Supply or processing issue<small>Delay or items removed</small></div>
+        <div>Delivery problem<small>Courier couldn't complete the trip</small></div>
+        <div>Couldn't reach you<small>Failed handover</small></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pattern"><div class="w">
+  <div class="n">
+    <span class="k">04 · The pattern in use</span>
+    <h2>What happened, what it means, what's next, one action</h2>
+    <p>Every problem card answers the same four things, in the customer's words, never the operation's. The list flags which shipment has a problem; the detail explains it and offers the one action that helps.</p>
+  </div>
+  <div class="gal">
+    <figure><img src="img/pc-list.jpg" alt="Order list: a shipment card carrying a problem message about items being sent separately due to a supply delay"><figcaption><b>On the list.</b> A delayed shipment is flagged without opening it.</figcaption></figure>
+    <figure><img src="img/pc-separation.jpg" alt="Shipment detail: problem card for a separated shipment with the moved item and a button to view the new shipment"><figcaption><b>Separation.</b> What moved, why, and a link to it.</figcaption></figure>
+    <figure><img src="img/pc-removed.jpg" alt="Shipment detail: problem card saying an item was removed, with refund timing and a refund details button"><figcaption><b>Item removed.</b> The refund promise and where to follow it.</figcaption></figure>
+    <figure><img src="img/pc-failed.jpg" alt="Shipment detail: problem card saying delivery failed and will be resent, with a button to edit the delivery time"><figcaption><b>Failed delivery.</b> What happens next, and how to change it.</figcaption></figure>
+  </div>
+  <div class="anat">
+    <figure style="margin:0"><div class="shot"><div class="mk"><img src="img/ot-anatomy.jpg" alt="Full shipment detail template: support button, status card with delivery code, problem cards, item list with per-item badges, and shipment actions"><i style="top:3.4%">5</i><i style="top:27%">1</i><i class="pc" style="top:41%">2</i><i style="top:57%">3</i><i style="top:82%">4</i></div></div><figcaption>The shipment page, ordered by urgency</figcaption></figure>
+    <div class="layers">
+      <div><span><h3>Status card</h3><p>Stage, precise ETA, method, address and delivery code in the first view.</p></span></div>
+      <div class="pc"><span><h3>Problem communication</h3><p>Only when something needs attention, with the action inside it.</p></span></div>
+      <div><span><h3>Items with their own state</h3><p>The badge sits on the affected item, so card and list tell the same story.</p></span></div>
+      <div><span><h3>All actions in one place</h3><p>Address, time, payment, cancel and return, with a reason when one isn't available.</p></span></div>
+      <div><span><h3>Support for this shipment</h3><p>At the top of the page, at the moment of doubt.</p></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="testing"><div class="w">
+  <div class="n">
+    <span class="k">05 · Validation</span>
+    <h2>Two rounds of testing settled a disagreement about navigation</h2>
+    <p>The PM and I disagreed on how people should move between an order's shipments. Rather than argue, I tested it. I built the flows as interactive HTML prototypes instead of scripted Figma paths, so with UX Research we could ask a question and watch what people did on their own. Two rounds, 9 participants each, seven realistic scenarios.</p>
+  </div>
+  <div class="rounds">
+    <div><h3>Round 1: what broke</h3><ul>
+      <li><b>Navigation between shipments wasn't understood.</b> The in-page pattern asked people to learn a new behaviour, and many didn't find it. The evidence convinced stakeholders to move to the journey people expected.</li>
+      <li><b>Key hints went unseen.</b> Problem messages needed more prominence, not more words.</li>
+    </ul></div>
+    <div><h3>Round 2: what we confirmed</h3><ul>
+      <li><b>No navigation issues.</b> Nobody got lost moving between an order's shipments.</li>
+      <li><b>Problems understood.</b> Participants could say what had happened to their shipment and what to do next.</li>
+    </ul></div>
+  </div>
+  <div class="evo" aria-label="Design evolution from first wireframe to final design">
+    <figure><img src="img/ex-1.jpg" alt="Grey wireframe: one sheet with status, delivery date and item thumbnails"><figcaption><b>Wireframe</b>Everything in one sheet</figcaption></figure>
+    <figure><img src="img/ex-3.jpg" alt="Grey wireframe: expandable status card with delivery details folded in"><figcaption><b>Iteration</b>Expandable status card</figcaption></figure>
+    <figure><img src="img/ex-4.jpg" alt="Prototype: problem card about an item sent separately, with the moved item flagged in the list"><figcaption><b>Tested prototype</b>Problem card first</figcaption></figure>
+    <figure><img src="img/pc-separation.jpg" alt="Final design: problem card for a separated shipment with one action"><figcaption><b>Final</b>Its own layer, one action</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="impact"><div class="w">
+  <div class="n">
+    <span class="k">06 · Impact so far</span>
+    <h2>Shipping it in slices, and measuring each one</h2>
+    <p>The redesign is large, so it's released in parts, each measured against issues per shipment. Two parts are live, and both moved it.</p>
+  </div>
+  <div class="imp">
+    <div><span class="tag">Live</span><h3>Refund tracking</h3><strong>−10%</strong><p>refund follow-up support contacts, with <b>30%</b> click-through on its entry point. Every refund now shows its status, reason and blockers.</p></div>
+    <div><span class="tag">Live · A/B tests</span><h3>Delivery and non-delivery claims</h3><strong>−10.6 to −22.5%</strong><p>issues per shipment across key contact reasons. Customers can confirm or dispute delivery themselves, for every shipment type.</p></div>
+  </div>
+  <div class="next">
+    <div><h3 style="margin-bottom:8px">Next: the new shipment page</h3><p>Now in implementation. It addresses the largest themes, delays, separations and failed deliveries, so we expect a larger effect than either slice alone.</p></div>
+    <div><h3 style="margin-bottom:8px">How we'll measure it</h3><p>Issues per shipment, overall and by contact reason, alongside qualitative feedback from Support and CX.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <span class="k">07 · Reflection</span>
+  <h2>What I'd take to the next project</h2>
+  <div class="ref">
+    <div><h3>Define the problem with the people who hear it</h3><p>CX knew the problems before any dashboard did. Their sign-off on the issue list made every later decision easier to defend.</p></div>
+    <div><h3>Let evidence settle disagreements</h3><p>Order versus shipment, and how to navigate between them, were both resolved by what people did in a realistic prototype, not by opinion.</p></div>
+    <div><h3>Design patterns, and ship in slices</h3><p>One component with clear rules replaced dozens of edge cases, and measurable slices earned trust for the larger release.</p></div>
+  </div>
+  <div class="end"><a href="index.html#work">← Back to all work</a><a href="index.html#contact">Get in touch →</a></div>
+</div></section>
+<script>
+{
+const s=['new','pending','processing','processed','fc_outbound','received_in_dc','sent_to_post','assigned_to_transportation','assigned_to_courier','post_dc_inbound','post_dc_outbound','send_to_courier','refused_to_courier','delivered_to_customer','full_delivered_to_customer','customer_not_respond','courier_rejected','half_returned','full_returned','canceled','canceled_system','delivery_canceled','warehouse_processing','warehouse_processed','wait_customer','wait_payment','call_failed','wrong_address','not_identified_customer','refused_by_customer','changed_customer_address','first_send','second_resend','third_resend','wait_until_inbound','wait_until_outbound','send_to_digikala','personal_box_inbound','personal_box_outbound','customer_in_travel','received_in_dc.ganje','received_in_dc.inperson','shipment_canceled_by_customer','supply','partially_delivered','post.seller.other.delivering','sent_to_post_new','confirmed_order','not_found_digikala_address','deliver_from_wait_unit_to_customer'];
+document.getElementById('cloud').innerHTML=s.map(x=>`<span>${x}</span>`).join('');
+}
+</script>
+</body>
+</html>
